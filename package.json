@@ -1,0 +1,12 @@
+{
+  "name": "nyaysaathi-ai-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grounded legal information assistant API for NyaySaathi AI",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
