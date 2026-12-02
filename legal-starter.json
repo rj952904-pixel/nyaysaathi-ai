@@ -1,0 +1,79 @@
+{
+  "version": "2026-12-02",
+  "notice": "Starter legal corpus; incomplete. Verify current official law.",
+  "documents": [
+    {
+      "id": "cyber-financial-fraud",
+      "title": "Online financial cyber fraud",
+      "jurisdiction": "India",
+      "topics": [
+        "cyber fraud",
+        "UPI",
+        "payment scam",
+        "bank fraud"
+      ],
+      "text": "Act immediately after financial cyber fraud. Call 1930 promptly and submit a complaint at https://cybercrime.gov.in/. Inform your bank or payment provider through verified official channels and request account security and a dispute reference. Preserve transaction IDs, date, time, amount, messages, emails, screenshots, phone numbers and complaint acknowledgements. Never share OTP, PIN, password or screen-sharing access. Reporting does not guarantee recovery."
+    },
+    {
+      "id": "consumer-complaint",
+      "title": "Consumer grievance",
+      "jurisdiction": "India; forum and rules depend on facts",
+      "topics": [
+        "consumer",
+        "refund",
+        "defective product",
+        "poor service"
+      ],
+      "text": "First complain in writing to the seller/service provider with purchase date, invoice, facts and remedy requested. Keep invoice, warranty, payment proof, delivery proof, photos and correspondence. If unresolved, contact National Consumer Helpline at 1915 or https://consumerhelpline.gov.in/ for pre-litigation grievance assistance. A consumer may consider filing before the appropriate Consumer Commission under Consumer Protection Act 2019; forum and process depend on current law and claim details."
+    },
+    {
+      "id": "rti",
+      "title": "Right to Information Act 2005",
+      "jurisdiction": "India; Central and State rules differ",
+      "topics": [
+        "RTI",
+        "right to information",
+        "PIO"
+      ],
+      "text": "Address a specific request for existing records to the CPIO or SPIO of the public authority holding them. Ordinary response period is generally 30 days; life or liberty requests have a 48-hour statutory period. Central application fee is ordinarily Rs 10, subject to exemptions; State rules may differ. First appeal is generally within 30 days under section 19(1); second appeal under section 19(3) is generally within 90 days. Check the RTI Act and applicable rules. Central portal: https://rtionline.gov.in/"
+    },
+    {
+      "id": "fundamental-rights",
+      "title": "Fundamental rights",
+      "jurisdiction": "India",
+      "topics": [
+        "constitution",
+        "fundamental rights",
+        "Article 14",
+        "Article 19",
+        "Article 21"
+      ],
+      "text": "Article 14 guarantees equality before law and equal protection of laws. Article 19 gives citizens specified freedoms subject to constitutionally permitted reasonable restrictions. Article 21 protects life and personal liberty except according to procedure established by law. Articles 25-28 protect specified religious freedoms subject to constitutional limits. Article 32 empowers the Supreme Court to enforce fundamental rights; High Courts have writ jurisdiction under Article 226. Some rights apply to all persons while some are citizen-specific. Constitution source: https://legislative.gov.in/constitution-of-india/"
+    },
+    {
+      "id": "free-legal-aid",
+      "title": "Free legal services",
+      "jurisdiction": "India; eligibility and income ceilings depend on law/rules",
+      "topics": [
+        "free legal aid",
+        "lawyer",
+        "NALSA",
+        "legal services"
+      ],
+      "text": "The Legal Services Authorities Act 1987 provides free legal services to eligible categories, including women and children, SC/ST members, persons with disabilities, persons in custody, industrial workmen, victims of trafficking or mass disaster and persons meeting applicable income limits, subject to the Act and rules. Approach the District Legal Services Authority, State Legal Services Authority or Taluk Legal Services Committee. NALSA: https://nalsa.gov.in/"
+    },
+    {
+      "id": "police-fir",
+      "title": "Police complaint and FIR",
+      "jurisdiction": "India; commencement and transitional provisions matter",
+      "topics": [
+        "police complaint",
+        "FIR",
+        "BNSS",
+        "Zero FIR",
+        "cognizable offence"
+      ],
+      "text": "For immediate danger, seek safety and contact emergency services or local police. Give a factual account of what happened, when, where, witnesses and available evidence. Under BNSS 2023, information about a cognizable offence may be given irrespective of area (commonly Zero FIR), subject to the Act. Section 173(4) provides escalation to the Superintendent of Police where information is not recorded; section 175(3) provides for Magistrate application in specified circumstances. Not every dispute automatically results in an FIR. BNSS commenced 1 July 2024; earlier conduct and savings/transition provisions require separate analysis. Official Act text: https://www.indiacode.nic.in/"
+    }
+  ]
+}
