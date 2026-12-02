@@ -4,7 +4,7 @@ const path = require("node:path");
 const PORT = process.env.PORT || 10000;
 const knowledge = JSON.parse(fs.readFileSync(path.join(__dirname, "legal-starter.json"), "utf8"));
 const allowedOrigin = process.env.FRONTEND_ORIGIN || "https://nyaysaathi-ai.onrender.com";
-const MODEL = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const buckets = new Map();
 function send(res, status, body, origin) {
   res.writeHead(status, {"content-type":"application/json; charset=utf-8","access-control-allow-origin":origin || allowedOrigin,"access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type","vary":"Origin"});
@@ -22,7 +22,7 @@ async function handle(req,res) {
   const origin = req.headers.origin || allowedOrigin;
   if (req.method==="OPTIONS") return send(res,204,{},origin);
   const url = new URL(req.url,"http://localhost");
-  if (req.method==="GET" && url.pathname==="/api/health") return send(res,200,{ok:true,service:"NyaySaathi legal assistant",knowledgeDocuments:knowledge.documents.length,aiConfigured:Boolean(process.env.OPENAI_API_KEY)},origin);
+  if (req.method==="GET" && url.pathname==="/api/health") return send(res,200,{ok:true,service:"NyaySaathi legal assistant",knowledgeDocuments:knowledge.documents.length,aiConfigured:Boolean(process.env.GEMINI_API_KEY)},origin);
   if (req.method!=="POST" || url.pathname!=="/api/ask") return send(res,404,{error:"Not found"},origin);
   const ip = req.headers["x-forwarded-for"]?.split(",")[0] || "unknown";
   const now=Date.now(), bucket=buckets.get(ip);
@@ -35,14 +35,14 @@ async function handle(req,res) {
   if(question.length<4 || question.length>3000) return send(res,400,{error:"Please enter a question between 4 and 3,000 characters."},origin);
   const docs=retrieve(question);
   if(!docs.length) return send(res,200,{answer:"I don't yet have a sufficiently relevant verified document in my current legal library to answer this safely. I won't guess. Try a more specific question or check back as the library expands.",sources:[],grounded:false},origin);
-  if(!process.env.OPENAI_API_KEY) return send(res,503,{error:"AI service setup is incomplete. The secure AI provider key has not been added yet.",setupRequired:true},origin);
+  if(!process.env.GEMINI_API_KEY) return send(res,503,{error:"Free AI setup is incomplete. Add the Gemini API key securely in the backend environment.",setupRequired:true,provider:"Google Gemini"},origin);
   const context=docs.map((d,i)=>"DOCUMENT "+(i+1)+"\nTitle: "+d.title+"\nJurisdiction: "+d.jurisdiction+"\nText: "+d.text).join("\n\n");
   const instructions = `You are NyaySaathi AI, a careful Indian legal information assistant for ordinary citizens. Explain in simple, respectful language. Answer only from the supplied retrieved documents. The retrieved library is small and incomplete; never imply it covers all Indian law. Do not invent legal provisions, case names, deadlines, punishments, fees, procedures or citations. If the context does not support an answer, say clearly that the current library cannot verify it. Distinguish Central and State law, and note jurisdiction and commencement/transition issues when relevant. Give practical steps in numbered order where useful. Separate what the law says from practical suggestions. Mention urgent safety steps where relevant. Never guarantee outcomes or act as a lawyer. Do not ask for Aadhaar, OTP, passwords, PINs, bank details or unnecessary sensitive personal information. End with a brief note that this is general legal information, not personalised legal advice. Cite only the supplied document titles and URLs; include a Sources list with the exact URLs when relevant.`;
   try {
-    const response=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"authorization":"Bearer "+process.env.OPENAI_API_KEY,"content-type":"application/json"},body:JSON.stringify({model:MODEL,instructions,input:"CITIZEN QUESTION:\n"+question+"\n\nRETRIEVED LEGAL DOCUMENTS:\n"+context,store:false})});
+    const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({systemInstruction:{parts:[{text:instructions}]},contents:[{role:"user",parts:[{text:"CITIZEN QUESTION:\n"+question+"\n\nRETRIEVED LEGAL DOCUMENTS:\n"+context}]}],generationConfig:{temperature:0.2,maxOutputTokens:1400}})});
     const payload=await response.json();
     if(!response.ok) { console.error("AI provider request failed",response.status); return send(res,502,{error:"The AI service could not complete this request. Please try again later."},origin); }
-    const answer=(payload.output||[]).filter(x=>x.type==="message").flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n").trim();
+    const answer=(payload.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("\n").trim();
     if(!answer) return send(res,502,{error:"The AI service returned no usable answer."},origin);
     const sources=docs.map(d=>({title:d.title,url:(d.text.match(/https?:\/\/[^\s;]+/)||[])[0]||"",jurisdiction:d.jurisdiction}));
     return send(res,200,{answer,sources,grounded:true,notice:"Based on the retrieved starter legal library. Verify current law and amendments before acting."},origin);
